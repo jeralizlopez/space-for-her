@@ -1,0 +1,90 @@
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  background: black;
+  overflow-x: hidden;
+}
+
+.galaxy-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #1b0033, #000010, black);
+  z-index: -2;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #7df9ff;
+  text-shadow: 0 0 20px #00f2ff;
+}
+
+.hero p {
+  font-size: 1.2rem;
+}
+
+button {
+  padding: 15px 30px;
+  background: linear-gradient(45deg, #00f2ff, #ff00ff);
+  border: none;
+  color: black;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #ff9cff;
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.career-card {
+  background: rgba(0,0,0,0.6);
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #00f2ff;
+  box-shadow: 0 0 15px #00f2ff;
+}
+
+.question {
+  margin: 15px 0;
+  padding: 10px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
