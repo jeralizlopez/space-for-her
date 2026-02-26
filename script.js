@@ -34,17 +34,14 @@ const questions = [
   { text: "I care about helping humanity through science", type: "bio" },
   { text: "I am curious about Earth from space (maps, climate, oceans)", type: "satellite" },
   { text: "I like teamwork and working with others", type: "astronaut" },
-  { text: "I want to invent something that goes to space", type: "engineering" }
+  { text: "I want to invent something that goes to space", type: "engineering" },
+  {text: "I am interested in understanding how space affects human psychology."},
+{text: "I would like to design habitats for humans to live on other planets."},
+{text: "I am interested in studying planets outside our solar system."},
+{text: "I enjoy studying chemistry and how molecules form in space."},
+{text: "I would like to develop medical solutions for astronauts."},
+{text: "I am interested in improving communication between Earth and space missions."}
 ];
-// New space-related career questions
-questions.push(
-  { text: "I am interested in human health and how it adapts to space.", type: "health" },
-  { text: "I enjoy biology and studying life in extreme environments.", type: "health" },
-  { text: "I like planning complex missions or projects.", type: "operations" },
-  { text: "I enjoy problem-solving under pressure.", type: "operations" },
-  { text: "I like explaining science to others or creating educational content.", type: "communication" },
-  { text: "I enjoy writing or documenting research and findings.", type: "communication" }
-);
 
 // Generate Questions HTML
 let html = "";
@@ -52,11 +49,11 @@ questions.forEach((q, i) => {
   html += `
   <div class="question">
     <p>${i+1}. ${q.text}</p>
-    <label><input type="radio" name="q${i}" value="2"> Strongly Agree</label><br>
-    <label><input type="radio" name="q${i}" value="1"> Agree</label><br>
-    <label><input type="radio" name="q${i}" value="0"> Neutral</label><br>
-    <label><input type="radio" name="q${i}" value="-1"> Disagree</label><br>
-    <label><input type="radio" name="q${i}" value="-2"> Strongly Disagree</label>
+    <label><input type="radio" name="q${i}" value="5"> Strongly Agree</label><br>
+    <label><input type="radio" name="q${i}" value="4"> Agree</label><br>
+    <label><input type="radio" name="q${i}" value="3"> Neutral</label><br>
+    <label><input type="radio" name="q${i}" value="2"> Disagree</label><br>
+    <label><input type="radio" name="q${i}" value="1"> Strongly Disagree</label>
   </div>
   `;
 });
@@ -73,47 +70,6 @@ function analyzeResults() {
     bio: 0,
     satellite: 0
   };
-  function showResults() {
-  let careers = [];
-  questions.forEach(q => {
-    if(q.answer === "yes") {
-      if(q.type === "engineering") {
-        careers.push("Aerospace Engineer");
-        careers.push("Robotics Engineer");
-        careers.push("Software Engineer");
-      }
-      if(q.type === "science") {
-        careers.push("Astrophysicist");
-        careers.push("Planetary Scientist");
-        careers.push("Space Chemist");
-      }
-      if(q.type === "health") {
-        careers.push("Space Medicine Specialist");
-        careers.push("Astrobiologist");
-        careers.push("Life Sciences Researcher");
-      }
-      if(q.type === "earth") {
-        careers.push("Earth Observation Scientist");
-        careers.push("Environmental Scientist");
-        careers.push("Remote Sensing Specialist");
-      }
-      if(q.type === "operations") {
-        careers.push("Mission Planner");
-        careers.push("Flight Controller");
-        careers.push("Systems Engineer");
-      }
-      if(q.type === "communication") {
-        careers.push("Science Communicator");
-        careers.push("Technical Writer");
-        careers.push("STEM Outreach Specialist");
-      }
-    }
-  });
-
-  // Mostrar resultados en pantalla
-  let resultsDiv = document.getElementById("results");
-  resultsDiv.innerHTML = "Based on your answers, you could explore these careers:<br>" + [...new Set(careers)].join(", ");
-}
 
   let answersArray = [];
 
@@ -131,13 +87,13 @@ function analyzeResults() {
       name: "Astronaut / Mission Specialist",
       desc: "You show strong interest in exploration, teamwork, and space missions.",
       study: "Physics, Engineering, Biology, Psychology",
-      rec: ["Join science clubs", "Practice leadership", "Apply to space camps","https://www.nasa.gov/learning-resources/internship-programs/"]
+      rec: ["Join science clubs", "Practice leadership", "Apply to space camps"]
     },
     engineering: {
       name: "Aerospace Engineering",
       desc: "You like designing systems, solving problems, and building technology.",
       study: "Math, Physics, Mechanical/Aerospace Engineering",
-      rec: ["Learn CAD design", "Join robotics teams", "Build engineering projects","https://www.nasa.gov/learning-resources/internship-programs/"]
+      rec: ["Learn CAD design", "Join robotics teams", "Build engineering projects"]
     },
     robotics: {
       name: "Space Robotics Engineer",
@@ -155,7 +111,7 @@ function analyzeResults() {
       name: "Astrophysicist / Astronomer",
       desc: "You are fascinated by stars, galaxies, and the universe.",
       study: "Physics, Astronomy, Mathematics",
-      rec: ["Watch space lectures", "Join astronomy clubs", "Use telescopes","https://www.nasa.gov/learning-resources/internship-programs/"]
+      rec: ["Watch space lectures", "Join astronomy clubs", "Use telescopes"]
     },
     bio: {
       name: "Astrobiology / Bioengineering Scientist",
@@ -167,7 +123,7 @@ function analyzeResults() {
       name: "Satellite & Earth Observation Scientist",
       desc: "You care about Earth, climate, and satellite technology.",
       study: "Earth Science, Physics, Engineering",
-      rec: ["Analyze satellite images", "Study climate science", "Learn GIS tools","https://www.nasa.gov/learning-resources/internship-programs/"]
+      rec: ["Analyze satellite images", "Study climate science", "Learn GIS tools"]
     }
   };
 
