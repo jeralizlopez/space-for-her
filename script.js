@@ -34,9 +34,28 @@ const questions = [
   { text: "I care about helping humanity through science", type: "bio" },
   { text: "I am curious about Earth from space (maps, climate, oceans)", type: "satellite" },
   { text: "I like teamwork and working with others", type: "astronaut" },
-  { text: "I want to invent something that goes to space", type: "engineering" }
-];
+  { text: "I want to invent something that goes to space", type: "engineering" },
+{ text: "I am curious about how planets, stars, and galaxies are formed", type: "astrophysics" },
+{ text: "I enjoy learning about black holes and the universe", type: "astrophysics" },
 
+{ text: "I like building or programming robots and machines", type: "robotics" },
+{ text: "I am interested in designing technology for space exploration", type: "robotics" },
+
+{ text: "I am fascinated by how the human body reacts in space", type: "space_medicine" },
+{ text: "I would like to help astronauts stay healthy during missions", type: "space_medicine" },
+
+{ text: "I am interested in studying Mars or other planets", type: "planetary_science" },
+{ text: "I enjoy analyzing scientific data from space missions", type: "planetary_science" },
+
+{ text: "I am interested in the laws and ethics of space exploration", type: "space_law" },
+{ text: "I would like to work on international agreements about space", type: "space_law" },
+
+{ text: "I am curious about how satellites work", type: "satellite_tech" },
+{ text: "I would like to design or manage satellite systems", type: "satellite_tech" },
+
+{ text: "I am interested in coordinating space missions from Earth", type: "mission_control" },
+{ text: "I like organizing and leading technical teams", type: "mission_control" }
+];
 // Generate Questions HTML
 let html = "";
 questions.forEach((q, i) => {
@@ -63,6 +82,13 @@ function analyzeResults() {
     astrophysics: 0,
     bio: 0,
     satellite: 0
+    astrophysics: 0,
+robotics: 0,
+space_medicine: 0,
+planetary_science: 0,
+space_law: 0,
+satellite_tech: 0,
+mission_control: 0
   };
 
   let answersArray = [];
